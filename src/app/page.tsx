@@ -40,7 +40,7 @@ export default function HomePage() {
       {/* 1. Hero */}
       <section
         aria-labelledby="hero-heading"
-        className="bg-night on-dark relative isolate flex items-end overflow-hidden pt-[26dvh] pb-10 sm:min-h-dvh sm:items-center sm:pt-28 sm:pb-16"
+        className="bg-night on-dark relative isolate flex items-end overflow-hidden pt-[17dvh] pb-10 sm:min-h-dvh sm:items-center sm:pt-28 sm:pb-16"
       >
         <HeroSceneClient />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-900/85 via-navy-900/40 to-transparent sm:via-navy-900/25" />
