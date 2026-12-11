@@ -10,7 +10,9 @@ import { siteConfig } from "@/data/site";
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-sans text-xs font-semibold tracking-[0.2em] text-blue-200 uppercase">{title}</h2>
+      <h2 className="font-sans text-xs font-semibold tracking-[0.2em] text-blue-200 uppercase">
+        {title}
+      </h2>
       <ul className="mt-4 space-y-2.5 text-sm">{children}</ul>
     </div>
   );
@@ -21,7 +23,7 @@ const linkClass = "rounded text-navy-100 underline-offset-4 hover:text-white hov
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-night on-dark relative pt-16 pb-28 lg:pb-10">
+    <footer className="bg-night on-dark relative pt-16 pb-10 lg:pb-10">
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -29,13 +31,19 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm text-navy-100">{siteConfig.description}</p>
             <ul className="mt-6 space-y-3 text-sm">
               <li>
-                <a href={siteConfig.phoneHref} className="inline-flex items-center gap-2.5 text-white hover:underline">
+                <a
+                  href={siteConfig.phoneHref}
+                  className="inline-flex items-center gap-2.5 text-white hover:underline"
+                >
                   <Phone className="size-4 text-accent" aria-hidden="true" />
                   {siteConfig.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={siteConfig.emailHref} className="inline-flex items-center gap-2.5 text-white hover:underline">
+                <a
+                  href={siteConfig.emailHref}
+                  className="inline-flex items-center gap-2.5 text-white hover:underline"
+                >
                   <Mail className="size-4 text-accent" aria-hidden="true" />
                   {siteConfig.email}
                 </a>

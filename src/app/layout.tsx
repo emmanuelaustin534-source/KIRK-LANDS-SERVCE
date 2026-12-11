@@ -5,7 +5,6 @@ import { Providers } from "@/components/layout/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaBand } from "@/components/layout/CtaBand";
-import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { Preloader } from "@/components/layout/Preloader";
@@ -63,7 +62,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${displayFont.variable} ${bodyFont.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: preloadScript }} />
       </head>
@@ -80,7 +83,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <CtaBand />
           <Footer />
-          <StickyMobileBar />
           <BackToTop />
           <CustomCursor />
         </Providers>

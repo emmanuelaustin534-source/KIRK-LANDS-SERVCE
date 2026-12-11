@@ -38,7 +38,10 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero */}
-      <section aria-labelledby="hero-heading" className="bg-night on-dark relative isolate flex min-h-dvh items-end overflow-hidden pt-[44dvh] pb-10 sm:items-center sm:pt-28 sm:pb-16">
+      <section
+        aria-labelledby="hero-heading"
+        className="bg-night on-dark relative isolate flex items-end overflow-hidden pt-[26dvh] pb-10 sm:min-h-dvh sm:items-center sm:pt-28 sm:pb-16"
+      >
         <HeroSceneClient />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-900/85 via-navy-900/40 to-transparent sm:via-navy-900/25" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-navy-900/30" />
@@ -47,11 +50,16 @@ export default function HomePage() {
             <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-accent uppercase">
               Chauffeur &amp; airport transfers across California
             </p>
-            <SplitText as="h1" id="hero-heading" text="Luxury Travel with Comfort & Class" className="text-4xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl" />
+            <SplitText
+              as="h1"
+              id="hero-heading"
+              text="Luxury Travel with Comfort & Class"
+              className="text-4xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl"
+            />
             <p className="mt-5 max-w-xl text-base text-navy-100 sm:text-lg">
-              Looking for reliable and elegant transportation across California? Kirkland JP Services provides premium
-              airport transfers and private chauffeur service with professional drivers, luxury vehicles, and dependable
-              service for every ride.
+              Looking for reliable and elegant transportation across California? Kirkland JP
+              Services provides premium airport transfers and private chauffeur service with
+              professional drivers, luxury vehicles, and dependable service for every ride.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <MagneticWrap>
@@ -76,7 +84,9 @@ export default function HomePage() {
                   <Icon name={item.icon} className="size-5" />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-navy-800 sm:text-base">{item.label}</span>
+                  <span className="block text-sm font-semibold text-navy-800 sm:text-base">
+                    {item.label}
+                  </span>
                   <span className="hidden text-sm text-ink-muted sm:block">{item.text}</span>
                 </span>
               </li>
@@ -107,7 +117,10 @@ export default function HomePage() {
           <Reveal>
             <p className="mt-8 text-center text-ink-muted">
               Planning something special?{" "}
-              <Link href={`/services/${eventsService.slug}`} className="inline-flex items-center gap-1 font-semibold text-blue-600 underline-offset-4 hover:underline">
+              <Link
+                href={`/services/${eventsService.slug}`}
+                className="inline-flex items-center gap-1 font-semibold text-blue-600 underline-offset-4 hover:underline"
+              >
                 Weddings, proms, concerts and more
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -127,7 +140,8 @@ export default function HomePage() {
         />
         <FleetViewer />
         <p className="mt-10 text-center text-navy-100">
-          <Counter to={fleet.length} className="font-display text-3xl font-semibold text-white" /> vehicles to choose from.{" "}
+          <Counter to={fleet.length} className="font-display text-3xl font-semibold text-white" />{" "}
+          vehicles to choose from.{" "}
           <Link href="/fleet" className="font-semibold text-white underline underline-offset-4">
             Explore the fleet
           </Link>
@@ -135,7 +149,7 @@ export default function HomePage() {
       </Section>
 
       {/* 6. Airports with the 3D map */}
-      <Section dark className="pt-0 sm:pt-0 lg:pt-0" aria-labelledby="airports-heading">
+      <Section dark aria-labelledby="airports-heading">
         <SectionHeading
           dark
           id="airports-heading"
@@ -145,7 +159,11 @@ export default function HomePage() {
         />
         <CaliforniaMap />
         <p className="mt-10 text-center text-navy-100">
-          <Counter to={airports.length} className="font-display text-3xl font-semibold text-white" /> major airports.{" "}
+          <Counter
+            to={airports.length}
+            className="font-display text-3xl font-semibold text-white"
+          />{" "}
+          major airports.{" "}
           <Link href="/airports" className="font-semibold text-white underline underline-offset-4">
             See every airport
           </Link>
@@ -154,7 +172,12 @@ export default function HomePage() {
 
       {/* 7. Why choose us */}
       <Section aria-labelledby="why-heading">
-        <SectionHeading id="why-heading" eyebrow="Why choose us" title="Calm, polished and on time" text="Every ride is planned around your comfort." />
+        <SectionHeading
+          id="why-heading"
+          eyebrow="Why choose us"
+          title="Calm, polished and on time"
+          text="Every ride is planned around your comfort."
+        />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {siteConfig.whyChoose.map((item, index) => (
             <li key={item.title}>
@@ -163,7 +186,9 @@ export default function HomePage() {
                   <span className="flex size-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                     <Icon name={item.icon} className="size-6" />
                   </span>
-                  <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{item.title}</h3>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">
+                    {item.title}
+                  </h3>
                   <p className="mt-2 text-ink-muted">{item.text}</p>
                 </div>
               </Reveal>
@@ -174,10 +199,18 @@ export default function HomePage() {
 
       {/* 8. Testimonials */}
       <Section white aria-labelledby="reviews-heading">
-        <SectionHeading id="reviews-heading" align="center" eyebrow="Reviews" title="Kind words from our passengers" />
+        <SectionHeading
+          id="reviews-heading"
+          align="center"
+          eyebrow="Reviews"
+          title="Kind words from our passengers"
+        />
         <TestimonialSlider />
         <p className="mt-8 text-center">
-          <Link href="/reviews" className="font-semibold text-blue-600 underline-offset-4 hover:underline">
+          <Link
+            href="/reviews"
+            className="font-semibold text-blue-600 underline-offset-4 hover:underline"
+          >
             Read all reviews
           </Link>
         </p>
@@ -186,10 +219,24 @@ export default function HomePage() {
       {/* 9. FAQ preview */}
       <Section aria-labelledby="faq-heading">
         <div className="mx-auto max-w-3xl">
-          <SectionHeading id="faq-heading" align="center" eyebrow="FAQ" title="Good questions, clear answers" />
-          <Accordion items={homeFaqs.map((faq) => ({ id: faq.id, question: faq.question, answer: faq.answer }))} />
+          <SectionHeading
+            id="faq-heading"
+            align="center"
+            eyebrow="FAQ"
+            title="Good questions, clear answers"
+          />
+          <Accordion
+            items={homeFaqs.map((faq) => ({
+              id: faq.id,
+              question: faq.question,
+              answer: faq.answer,
+            }))}
+          />
           <p className="mt-8 text-center">
-            <Link href="/faq" className="inline-flex items-center gap-1 font-semibold text-blue-600 underline-offset-4 hover:underline">
+            <Link
+              href="/faq"
+              className="inline-flex items-center gap-1 font-semibold text-blue-600 underline-offset-4 hover:underline"
+            >
               See all questions <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </p>

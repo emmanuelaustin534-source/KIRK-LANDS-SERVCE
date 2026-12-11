@@ -21,7 +21,7 @@ export function BackToTop() {
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "fixed right-4 bottom-20 z-[60] flex size-11 items-center justify-center rounded-full bg-navy-800 text-white shadow-lift transition-[opacity,transform] duration-300 hover:bg-blue-600 lg:right-6 lg:bottom-6",
+        "fixed right-4 bottom-5 z-[60] flex size-11 items-center justify-center rounded-full bg-navy-800 text-white shadow-lift transition-[opacity,transform] duration-300 hover:bg-blue-600 lg:right-6 lg:bottom-6",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}
     >

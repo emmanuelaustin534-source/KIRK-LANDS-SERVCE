@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -46,7 +54,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         role="status"
-        className="pointer-events-none fixed inset-x-0 bottom-24 z-[90] flex flex-col items-center gap-2 px-4 lg:bottom-8"
+        className="pointer-events-none fixed inset-x-0 bottom-8 z-[90] flex flex-col items-center gap-2 px-4 lg:bottom-8"
       >
         <AnimatePresence>
           {items.map((item) => (
@@ -58,9 +66,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               transition={{ duration: 0.25 }}
               className={cn(
                 "pointer-events-auto flex max-w-md items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-lift",
-                item.kind === "success"
-                  ? "bg-success-bg text-success"
-                  : "bg-danger-bg text-danger",
+                item.kind === "success" ? "bg-success-bg text-success" : "bg-danger-bg text-danger",
               )}
             >
               {item.kind === "success" ? (
