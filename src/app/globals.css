@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/*
+  ============================================================
+  COLOUR SYSTEM - the ONLY place colours are defined.
+  Change a value here and the whole site (including the 3D
+  scenes, which read these variables) follows.
+  ============================================================
+*/
+@theme static {
+  /* Primary blue (500 is the brand value) */
+  --color-blue-50: #e6f0ff;
+  --color-blue-100: #cce0ff;
+  --color-blue-200: #99c2ff;
+  --color-blue-300: #66a3ff;
+  --color-blue-400: #3385ff;
+  --color-blue-500: #0b5fff;
+  --color-blue-600: #0950d9;
+  --color-blue-700: #073fad;
+  --color-blue-800: #052f82;
+  --color-blue-900: #031f56;
+
+  /* Primary dark navy (800 is the brand value) */
+  --color-navy-50: #eef3fa;
+  --color-navy-100: #d5e0ef;
+  --color-navy-200: #a9bfdd;
+  --color-navy-300: #7d9dc9;
+  --color-navy-400: #4f78ae;
+  --color-navy-500: #2d5a92;
+  --color-navy-600: #1a4278;
+  --color-navy-700: #12335f;
+  --color-navy-800: #0a2647;
+  --color-navy-900: #061a33;
+
+  /* Named brand colours */
+  --color-primary: #0b5fff;
+  --color-navy: #0a2647;
+  --color-primary-light: #e6f0ff;
+  --color-deep-blue: #0b3a7a;
+  --color-accent: #ff7a00;
+  --color-accent-dark: #e56a00;
+  --color-surface: #f7f9fc;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  /* Status */
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-pending: #b45309;
+  --color-pending-bg: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fee2e2;
+
+  /* Typography (variables are set by next/font in layout.tsx) */
+  --font-display: var(--font-display-face), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(10 38 71 / 0.06), 0 8px 24px -8px rgb(10 38 71 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(10 38 71 / 0.08), 0 20px 40px -12px rgb(10 38 71 / 0.25);
+  --shadow-glow-blue: 0 0 40px rgb(11 95 255 / 0.35);
+  --shadow-glow-orange: 0 8px 30px rgb(255 122 0 / 0.35);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+}
+
+/* The same colours as plain CSS variables for places that need raw values */
+:root {
+  --brand-blue: var(--color-blue-500);
+  --brand-navy: var(--color-navy-800);
+  --brand-light: var(--color-blue-50);
+  --brand-orange: var(--color-accent);
+  --brand-orange-dark: var(--color-accent-dark);
+  --brand-surface: var(--color-surface);
+  --brand-ink: var(--color-ink);
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-navy-800);
+}
+
+/* Visible focus rings everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-blue-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible,
+.bg-night :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Dark sections: navy to deep blue with a soft blue glow */
+  .bg-night {
+    color: #fff;
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(11 95 255 / 0.35), transparent 60%),
+      radial-gradient(40rem 24rem at 0% 100%, rgb(11 95 255 / 0.18), transparent 60%),
+      linear-gradient(160deg, var(--color-navy-800) 0%, var(--color-deep-blue) 100%);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.6);
+  }
+  .glass-dark {
+    background: rgb(10 38 71 / 0.55);
+    backdrop-filter: blur(16px) saturate(1.3);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    border: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  /* Subtle film grain overlay (inline SVG noise, no file needed) */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .text-gradient-orange {
+    background: linear-gradient(90deg, #ff7a00, #ffb066);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+/* Custom cursor is only enabled on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Parallax poster layers used by the static 3D tier */
+.poster-layer {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Headline word reveal (CSS only, transform only) ---------- */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-word {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--base, 0.1s) + var(--i, 0) * 70ms);
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Branded preloader (shown once per session, see lib/preload.ts) ---------- */
+.preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  place-items: center;
+  transition: opacity 0.6s ease;
+}
+html.preload .preloader {
+  display: grid;
+}
+html.preload-out .preloader {
+  opacity: 0;
+  pointer-events: none;
+}
+.preloader-route {
+  width: 12rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.15);
+}
+.preloader-route span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation: route-fill 1.4s ease-out forwards;
+}
+@keyframes route-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  transform: translateY(-200%);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-navy-800);
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Marquee-free logo strip helper ---------- */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
